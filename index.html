@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDUNEXIA | Education Institute</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+ --green:#087f5b; --dark:#064b3b; --light:#e9f7f1;
+ --white:#fff; --gray:#68756f; --border:#e3ece7;
+ --shadow:0 8px 28px rgba(0,0,0,.07);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,sans-serif;color:#18352b}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+.container{width:90%;max-width:1150px;margin:auto}
+header{background:white;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px #0001}
+.navbar{height:76px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:26px;font-weight:800;color:var(--green)}
+.logo span{color:#173c30}
+.nav-links{display:flex;align-items:center;gap:24px}
+.nav-links a{font-size:13px;font-weight:500}
+.nav-links a:hover{color:var(--green)}
+.btn{display:inline-block;border:0;border-radius:7px;padding:12px 20px;background:var(--green);color:white;font-weight:600;font-size:13px}
+.btn:hover{background:var(--dark)}
+.menu-btn{display:none;background:none;border:0;font-size:27px;color:var(--green)}
+.hero{background:linear-gradient(120deg,#e9f7f1,#f8fffb);padding:95px 0}
+.hero-content{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:45px}
+.eyebrow{color:var(--green);font-size:12px;font-weight:700;letter-spacing:2px}
+.hero h1{font-size:48px;line-height:1.2;margin:16px 0}
+.hero h1 span{color:var(--green)}
+.hero p{color:var(--gray);font-size:15px;line-height:1.9;margin-bottom:25px}
+.hero-card{background:white;border-radius:20px;padding:35px;box-shadow:var(--shadow);text-align:center}
+.hero-card .symbol{font-size:85px}
+.hero-card h3{color:var(--green);margin:12px}
+.hero-card p{font-size:13px;margin:0}
+.section{padding:75px 0}
+.section-heading{text-align:center;margin-bottom:40px}
+.section-heading h2{font-size:32px;margin:10px 0}
+.section-heading p{font-size:13px;color:var(--gray)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+.about-box{background:var(--light);padding:35px;border-radius:15px}
+.about-box h3{font-size:25px;margin-bottom:12px}
+.about-box p,.about-text p{color:var(--gray);font-size:14px;line-height:1.9}
+.about-text h2{font-size:29px;margin-bottom:15px}
+.courses{background:#f8fbf9}
+.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.course-card{background:white;padding:25px;border-radius:13px;box-shadow:var(--shadow);transition:.2s}
+.course-card:hover{transform:translateY(-5px)}
+.course-icon{font-size:34px;margin-bottom:15px}
+.course-card h3{font-size:17px;margin-bottom:9px}
+.course-card p{font-size:12px;color:var(--gray);line-height:1.8;margin-bottom:15px}
+.course-card a{font-size:12px;color:var(--green);font-weight:700}
+.learning-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.learning-card{padding:30px;border:1px solid var(--border);border-radius:14px}
+.learning-card h3{margin:10px 0}
+.learning-card p{font-size:13px;line-height:1.8;color:var(--gray)}
+.contact{background:var(--light)}
+.contact-grid{display:grid;grid-template-columns:1fr;gap:35px;max-width:650px;margin:auto}
+.contact-info{text-align:center}
+.contact-info h2{font-size:29px;margin-bottom:15px}
+.contact-info p{font-size:14px;color:var(--gray);line-height:2}
+.contact-form{background:white;padding:28px;border-radius:15px;box-shadow:var(--shadow)}
+input,select,textarea{width:100%;padding:13px;border:1px solid var(--border);border-radius:7px;margin:7px 0 14px;font-family:inherit;font-size:13px}
+textarea{min-height:100px;resize:vertical}
+label{font-size:12px;font-weight:600}
+footer{background:#073e30;color:white;padding:35px 0;text-align:center}
+footer p{font-size:12px;color:#c6ddd3;margin-top:10px}
+
+/* Student Dashboard */
+.dashboard-section{background:#f8fbf9}
+.student-dashboard{display:grid;grid-template-columns:300px 1fr;gap:25px}
+.student-profile,.student-details{background:white;border-radius:15px;padding:28px;box-shadow:var(--shadow)}
+.student-profile{text-align:center}
+.student-profile img{width:140px;height:140px;border-radius:50%;object-fit:cover;border:5px solid var(--light);margin:10px auto}
+.student-profile h3{font-size:20px;margin-top:10px}
+.student-profile p{font-size:12px;color:var(--gray);overflow-wrap:anywhere}
+.upload-photo{display:inline-block;color:var(--green);font-size:12px;font-weight:600;cursor:pointer;margin:12px 0}
+.student-badge{display:inline-block;background:var(--light);color:var(--green);padding:7px 13px;border-radius:20px;font-size:11px;margin-top:10px}
+.student-details h3{margin-bottom:18px}
+.detail-item{display:flex;justify-content:space-between;gap:15px;padding:15px 0;border-bottom:1px solid var(--border);font-size:13px}
+.detail-item span{color:var(--gray)}
+.detail-item strong{text-align:right;overflow-wrap:anywhere}
+.active-status{color:var(--green)}
+.dashboard-note{font-size:11px;color:var(--gray);margin-top:18px;line-height:1.7}
+
+/* Profile Modal */
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:200;align-items:center;justify-content:center;padding:20px}
+.modal-box{background:white;padding:30px;border-radius:15px;width:100%;max-width:420px;position:relative}
+.modal-box h2{margin-bottom:10px}
+.modal-box p{font-size:12px;color:var(--gray);margin-bottom:15px}
+.close-modal{position:absolute;right:18px;top:12px;font-size:25px;border:0;background:none}
+
+@media(max-width:800px){
+ .hero-content,.about-grid{grid-template-columns:1fr}
+ .hero h1{font-size:36px}
+ .course-grid{grid-template-columns:repeat(2,1fr)}
+ .student-dashboard{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ .menu-btn{display:block}
+ .nav-links{display:none;position:absolute;top:76px;left:0;width:100%;background:white;padding:20px;flex-direction:column;align-items:flex-start;box-shadow:var(--shadow)}
+ .nav-links.show{display:flex}
+ .hero{padding:65px 0}
+ .hero h1{font-size:32px}
+ .course-grid,.learning-grid{grid-template-columns:1fr}
+ .section{padding:55px 0}
+ .section-heading h2{font-size:26px}
+ .detail-item{flex-direction:column;gap:5px}
+ .detail-item strong{text-align:left}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="container navbar">
+  <a href="#home" class="logo">EDU<span>NEXIA</span></a>
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <nav class="nav-links" id="navLinks">
+   <a href="#home">Home</a>
+   <a href="#about">About</a>
+   <a href="#courses">Courses</a>
+   <a href="#learning">Learning</a>
+   <a href="#dashboard">Dashboard</a>
+   <a href="#contact">Contact</a>
+   <button class="btn" onclick="openLogin()">Student Login</button>
+  </nav>
+ </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+ <div class="container hero-content">
+  <div>
+   <span class="eyebrow">WELCOME TO EDUNEXIA</span>
+   <h1>Learn Today.<br><span>Lead Tomorrow.</span></h1>
+   <p>Build your future with modern education, professional IT courses and practical skills. Learn online or join our physical institute.</p>
+   <a href="#courses" class="btn">Explore Courses</a>
+   <a href="#contact" class="btn" style="background:#173c30;margin-left:8px">Apply Now</a>
+  </div>
+  <div class="hero-card">
+   <div class="symbol">🎓</div>
+   <h3>Education For Everyone</h3>
+   <p>Learn new skills and move towards a successful future with EDUNEXIA.</p>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="about">
+ <div class="container about-grid">
+  <div class="about-box">
+   <div style="font-size:55px">🏫</div>
+   <h3>EDUNEXIA Institute</h3>
+   <p>Online Academy + Physical Institute</p>
+  </div>
+  <div class="about-text">
+   <span class="eyebrow">ABOUT US</span>
+   <h2>Welcome to EDUNEXIA</h2>
+   <p>EDUNEXIA is an education platform focused on digital learning, information technology and professional skills. Our goal is to help students learn practical skills and prepare for future opportunities.</p>
+   <br>
+   <p>We provide flexible learning options for students who want to study online or attend classes at an institute.</p>
+  </div>
+ </div>
+</section>
+
+<section class="section courses" id="courses">
+ <div class="container">
+  <div class="section-heading">
+   <span class="eyebrow">OUR PROGRAMS</span>
+   <h2>Explore Our Courses</h2>
+   <p>Choose a course and start learning new skills.</p>
+  </div>
+  <div class="course-grid">
+   <div class="course-card">
+    <div class="course-icon">📱</div>
+    <h3>Digital Marketing</h3>
+    <p>Learn social media marketing, content strategy, SEO and online promotion.</p>
+    <a href="#contact" onclick="selectCourse('Digital Marketing')">Apply for Course →</a>
+   </div>
+   <div class="course-card">
+    <div class="course-icon">💻</div>
+    <h3>Web Development</h3>
+    <p>Learn HTML, CSS, JavaScript and the fundamentals of building websites.</p>
+    <a href="#contact" onclick="selectCourse('Web Development')">Apply for Course →</a>
+   </div>
+   <div class="course-card">
+    <div class="course-icon">🎨</div>
+    <h3>Graphic Design</h3>
+    <p>Explore creative design, Canva, visual communication and design basics.</p>
+    <a href="#contact" onclick="selectCourse('Graphic Design')">Apply for Course →</a>
+   </div>
+   <div class="course-card">
+    <div class="course-icon">🖥️</div>
+    <h3>Computer Fundamentals</h3>
+    <p>Understand computers, operating systems, files and essential digital skills.</p>
+    <a href="#contact" onclick="selectCourse('Computer Fundamentals')">Apply for Course →</a>
+   </div>
+   <div class="course-card">
+    <div class="course-icon">🔐</div>
+    <h3>Cyber Security Basics</h3>
+    <p>Learn online safety, security awareness, passwords and basic cyber security concepts.</p>
+    <a href="#contact" onclick="selectCourse('Cyber Security Basics')">Apply for Course →</a>
+   </div>
+   <div class="course-card">
+    <div class="course-icon">📊</div>
+    <h3>Office Productivity</h3>
+    <p>Build practical skills in Word, Excel, PowerPoint and office applications.</p>
+    <a href="#contact" onclick="selectCourse('Office Productivity')">Apply for Course →</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="learning">
+ <div class="container">
+  <div class="section-heading">
+   <span class="eyebrow">LEARNING OPTIONS</span>
+   <h2>Choose How You Learn</h2>
+   <p>Flexible learning for every student.</p>
+  </div>
+  <div class="learning-grid">
+   <div class="learning-card">
+    <div style="font-size:35px">🌐</div>
+    <h3>Online Academy</h3>
+    <p>Learn from home with flexible online learning and digital resources.</p>
+   </div>
+   <div class="learning-card">
+    <div style="font-size:35px">🏫</div>
+    <h3>Physical Institute</h3>
+    <p>Attend in-person classes and learn in a classroom environment.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- STUDENT DASHBOARD -->
+<section class="section dashboard-section" id="dashboard">
+ <div class="container">
+  <div class="section-heading">
+   <span class="eyebrow">STUDENT PORTAL</span>
+   <h2>Student Dashboard</h2>
+   <p>View and manage your student profile.</p>
+  </div>
+
+  <div class="student-dashboard">
+   <div class="student-profile">
+    <img id="studentPhoto" src="https://placehold.co/300x300/e9f7f1/087f5b?text=Student" alt="Student Profile">
+    <br>
+    <label class="upload-photo" for="photoUpload">📷 Change Profile Picture</label>
+    <input type="file" id="photoUpload" accept="image/*" hidden>
+    <h3 id="dashboardName">Student Name</h3>
+    <p id="dashboardEmail">student@email.com</p>
+    <span class="student-badge">EDUNEXIA Student</span>
+   </div>
+
+   <div class="student-details">
+    <h3>Student Information</h3>
+    <div class="detail-item"><span>Student Name</span><strong id="detailName">Not added</strong></div>
+    <div class="detail-item"><span>Email Address</span><strong id="detailEmail">Not added</strong></div>
+    <div class="detail-item"><span>Phone Number</span><strong id="detailPhone">Not added</strong></div>
+    <div class="detail-item"><span>Enrolled Course</span><strong id="detailCourse">Not selected</strong></div>
+    <div class="detail-item"><span>Learning Mode</span><strong id="detailMode">Not selected</strong></div>
+    <div class="detail-item"><span>Student Status</span><strong class="active-status">Profile Demo</strong></div>
+    <p class="dashboard-note">Your profile information and picture are saved in this browser for demonstration. This is not yet a live student account system.</p>
+    <button class="btn" onclick="openLogin()">Update Student Profile</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- CONTACT: NO LOCATION, WHATSAPP OR GMAIL -->
+<section class="section contact" id="contact">
+ <div class="container">
+  <div class="section-heading">
+   <span class="eyebrow">ADMISSIONS</span>
+   <h2>Start Your Learning Journey</h2>
+   <p>Fill in the form to submit your admission enquiry.</p>
+  </div>
+
+  <div class="contact-grid">
+   <form class="contact-form" id="enquiryForm">
+    <h3>Admission Enquiry</h3>
+    <label>Full Name</label>
+    <input type="text" id="formName" placeholder="Enter your full name" required>
+    <label>Email Address</label>
+    <input type="email" id="formEmail" placeholder="Enter your email" required>
+    <label>Phone Number</label>
+    <input type="tel" id="formPhone" placeholder="Enter your phone number" required>
+    <label>Select Course</label>
+    <select id="formCourse" required>
+     <option value="">Choose a course</option>
+     <option>Digital Marketing</option>
+     <option>Web Development</option>
+     <option>Graphic Design</option>
+     <option>Computer Fundamentals</option>
+     <option>Cyber Security Basics</option>
+     <option>Office Productivity</option>
+    </select>
+    <label>Learning Mode</label>
+    <select id="formMode" required>
+     <option value="">Choose learning mode</option>
+     <option>Online Academy</option>
+     <option>Physical Institute</option>
+    </select>
+    <label>Your Message</label>
+    <textarea id="formMessage" placeholder="Write your message (optional)"></textarea>
+    <button class="btn" type="submit" style="width:100%">Submit Enquiry</button>
+   </form>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="container">
+  <div class="logo" style="color:white">EDUNEXIA</div>
+  <p>Learn Today. Lead Tomorrow.</p>
+  <p>© 2026 EDUNEXIA. All Rights Reserved.</p>
+ </div>
+</footer>
+
+<!-- STUDENT PROFILE MODAL -->
+<div class="modal" id="loginModal">
+ <div class="modal-box">
+  <button class="close-modal" onclick="closeLogin()">×</button>
+  <h2>Student Profile</h2>
+  <p>Enter your details to update the demo student dashboard.</p>
+  <form id="loginForm">
+   <label>Student Name</label>
+   <input id="loginName" type="text" placeholder="Your name" required>
+   <label>Email Address</label>
+   <input id="loginEmail" type="email" placeholder="Your email" required>
+   <label>Phone Number</label>
+   <input id="loginPhone" type="tel" placeholder="Your phone number">
+   <button class="btn" type="submit" style="width:100%">Save Profile</button>
+  </form>
+ </div>
+</div>
+
+<script>
+function toggleMenu(){
+ document.getElementById("navLinks").classList.toggle("show");
+}
+
+document.querySelectorAll(".nav-links a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("navLinks").classList.remove("show");
+ });
+});
+
+function loadStudent(){
+ const student=JSON.parse(localStorage.getItem("edunexiaStudent")||"{}");
+
+ document.getElementById("dashboardName").textContent=student.name||"Student Name";
+ document.getElementById("dashboardEmail").textContent=student.email||"student@email.com";
+ document.getElementById("detailName").textContent=student.name||"Not added";
+ document.getElementById("detailEmail").textContent=student.email||"Not added";
+ document.getElementById("detailPhone").textContent=student.phone||"Not added";
+ document.getElementById("detailCourse").textContent=student.course||"Not selected";
+ document.getElementById("detailMode").textContent=student.mode||"Not selected";
+
+ const photo=localStorage.getItem("edunexiaStudentPhoto");
+ if(photo) document.getElementById("studentPhoto").src=photo;
+}
+
+function openLogin(){
+ const student=JSON.parse(localStorage.getItem("edunexiaStudent")||"{}");
+ document.getElementById("loginName").value=student.name||"";
+ document.getElementById("loginEmail").value=student.email||"";
+ document.getElementById("loginPhone").value=student.phone||"";
+ document.getElementById("loginModal").style.display="flex";
+}
+
+function closeLogin(){
+ document.getElementById("loginModal").style.display="none";
+}
+
+document.getElementById("loginForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const student=JSON.parse(localStorage.getItem("edunexiaStudent")||"{}");
+ student.name=document.getElementById("loginName").value.trim();
+ student.email=document.getElementById("loginEmail").value.trim();
+ student.phone=document.getElementById("loginPhone").value.trim();
+
+ localStorage.setItem("edunexiaStudent",JSON.stringify(student));
+ loadStudent();
+ closeLogin();
+ alert("Student profile saved successfully!");
+});
+
+function selectCourse(course){
+ document.getElementById("formCourse").value=course;
+}
+
+document.getElementById("enquiryForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const student={
+  name:document.getElementById("formName").value.trim(),
+  email:document.getElementById("formEmail").value.trim(),
+  phone:document.getElementById("formPhone").value.trim(),
+  course:document.getElementById("formCourse").value,
+  mode:document.getElementById("formMode").value
+ };
+
+ localStorage.setItem("edunexiaStudent",JSON.stringify(student));
+ loadStudent();
+
+ alert("Your enquiry has been saved in this browser. Please contact EDUNEXIA to confirm your admission.");
+ this.reset();
+ document.getElementById("dashboard").scrollIntoView({behavior:"smooth"});
+});
+
+document.getElementById("photoUpload").addEventListener("change",function(){
+ const file=this.files[0];
+ if(!file)return;
+
+ if(!file.type.startsWith("image/")){
+  alert("Please select a valid image.");
+  this.value="";
+  return;
+ }
+
+ if(file.size>2*1024*1024){
+  alert("Please select an image smaller than 2 MB.");
+  this.value="";
+  return;
+ }
+
+ const reader=new FileReader();
+ reader.onload=function(event){
+  try{
+   localStorage.setItem("edunexiaStudentPhoto",event.target.result);
+   document.getElementById("studentPhoto").src=event.target.result;
+   alert("Profile picture updated!");
+  }catch(error){
+   alert("Image could not be saved. Try a smaller picture.");
+  }
+ };
+ reader.readAsDataURL(file);
+});
+
+document.getElementById("loginModal").addEventListener("click",function(e){
+ if(e.target===this)closeLogin();
+});
+
+loadStudent();
+</script>
+
+</body>
+</html>
